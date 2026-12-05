@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Drift — a space exploration game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div class="hud-left">
+    <div class="hud-title">AURORA DRIFT</div>
+    <div class="bar-row">
+      <div class="bar"><div id="fuel-fill" class="bar-fill" style="width:100%"></div></div>
+      <span id="fuel-text" class="bar-label">FUEL 100%</span>
+    </div>
+    <div class="bar-row">
+      <div class="bar"><div id="hull-fill" class="bar-fill" style="width:100%"></div></div>
+      <span id="hull-text" class="bar-label">HULL 100%</span>
+    </div>
+    <div id="objective" class="objective">NEXT: survey VIRELIA — Terraced jungle world</div>
+  </div>
+  <div class="hud-right">
+    <div id="clock" class="clock">6:00</div>
+    <div id="credits" class="credits">0 cr</div>
+    <div id="surveyed" class="surveyed">0 / 7 surveyed</div>
+  </div>
+</div>
+
+<div id="warn" class="warn" style="display:none"></div>
+<div id="scan-hint" class="scan-hint" style="display:none"></div>
+
+<div id="log-panel">
+  <div class="log-title">EXPEDITION LOG</div>
+  <div id="log-list"></div>
+</div>
+
+<button id="mute-btn" class="mute-btn">🔊 SOUND ON</button>
+
+<div id="title-screen" class="overlay">
+  <div class="panel">
+    <h1>AURORA DRIFT</h1>
+    <p class="tagline">One ship. One tank of fuel. Six minutes to map a sector nobody has come home from.</p>
+    <p class="story">You fly the survey ship <b>Aurora</b> into the Kestrel Reach. Seven sites wait out there —
+    jungle worlds, a crystal desert, a derelict, a ringed giant, a forge world, reef ruins, and something
+    at the far rim that answers the scanner with silence. Scan them all before the clock runs out.</p>
+    <ul class="controls">
+      <li><b>W A S D / arrows</b> — thrust &amp; steer (the ship drifts: plan your burns)</li>
+      <li><b>Click</b> — set the autopilot to a point on the map</li>
+      <li><b>E / SPACE</b> near a site — scan it and log the find</li>
+      <li><b>Dock at Haven Relay</b> or <b>scoop at Solmarr</b> — refuel</li>
+      <li><b>Asteroids</b> hurt. Fuel and time are the real enemies.</li>
+    </ul>
+    <button id="launch-btn" class="big-btn">LAUNCH THE AURORA ▸</button>
+    <p class="foot">A completely original game. No network, no downloads — it runs from its own files.</p>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay" style="display:none">
+  <div class="panel">
+    <h1 id="end-title" class="end-title win">SECTOR MAPPED</h1>
+    <p id="end-reason" class="tagline"></p>
+    <p id="end-stats" class="stats"></p>
+    <button id="restart-btn" class="big-btn">FLY AGAIN ▸</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
